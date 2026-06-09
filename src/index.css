@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+:root {
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+}
+
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+  font-family: inherit;
+  overflow-anchor: none;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  will-change: transform;
+  contain: paint;
+}
+
+section,
+main {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 760px) {
+  section,
+  main {
+    scroll-margin-top: 70px;
+  }
+}
+
+.hero-grid {
+  opacity: 0;
+  transform-origin: center center;
+}
+
+.hero-grid.hero-grid-mounted {
+  animation: hero-grid-enter 0.9s cubic-bezier(0.22,0.61,0.36,1) forwards;
+}
+
+@keyframes hero-grid-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(36px);
+  }
+  60% {
+    opacity: 0.85;
+    transform: scale(0.98) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.hero-grid .hero-col {
+  opacity: 0;
+  transform: scale(0.9) translateY(24px);
+  transform-origin: center center;
+  animation: hero-col-enter 0.85s cubic-bezier(0.22,0.61,0.36,1) forwards;
+}
+
+.hero-grid .hero-col-left {
+  animation-delay: 0.18s;
+}
+
+.hero-grid .hero-col-center {
+  animation-delay: 0.28s;
+}
+
+.hero-grid .hero-col-right {
+  animation-delay: 0.38s;
+}
+
+@keyframes hero-col-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.82) translateY(42px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
