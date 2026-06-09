@@ -11,7 +11,9 @@ import TestimonialSection from './components/testimonial.jsx'
 import Tours from './components/tours.jsx'
 import VideoSection from './components/videosection.jsx'
 import BlogSection from './components/blog.jsx'
+import CtaSliderSection from './components/ctaslidersection.jsx'
 import Footer from './components/footer.jsx'
+
 
 function SmoothScrollManager() {
   useEffect(() => {
@@ -47,6 +49,7 @@ createRoot(document.getElementById('root')).render(
     <Tours />
     <VideoSection />
     <BlogSection /> 
+    <CtaSliderSection />
     <Footer />
   </StrictMode>,
 )
