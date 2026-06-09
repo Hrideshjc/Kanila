@@ -51,6 +51,7 @@ function NavBar({ scrolled, width }) {
     { label: "Contact Us",  target: "contact", active: false, caret: false },
   ];
   const isPhone = width < 760;
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <nav style={{
@@ -91,6 +92,42 @@ function NavBar({ scrolled, width }) {
           ))}
         </div>
 
+        {isPhone && (
+          <button
+            onClick={() => setIsOpen((open) => !open)}
+            style={{
+              display:"inline-flex",
+              flexDirection:"column",
+              justifyContent:"space-between",
+              width:32,
+              height:26,
+              border:"none",
+              background:"transparent",
+              cursor:"pointer",
+              padding:0,
+              marginRight:8,
+            }}
+            aria-label={isOpen ? "Close navigation" : "Open navigation"}
+          >
+            {[0,1,2].map((index) => (
+              <span
+                key={index}
+                style={{
+                  display:"block",
+                  width:"100%",
+                  height:2,
+                  background: "#fff",
+                  opacity: 0.9,
+                  borderRadius:2,
+                  borderStyle: "dashed",
+                  borderWidth: "1px",
+                  borderColor: "#fff",
+                }}
+              />
+            ))}
+          </button>
+        )}
+
         {/* CTA */}
         <button style={{
           display:"flex", alignItems:"center", gap:8,
@@ -114,6 +151,45 @@ function NavBar({ scrolled, width }) {
           <span style={{ display: isPhone ? "none" : "inline" }}>Get In Touch</span>
         </button>
       </div>
+
+      {isPhone && isOpen && (
+        <div style={{
+          position:"absolute",
+          top: isPhone ? 60 : 84,
+          left: 0,
+          right: 0,
+          background: "rgba(4,18,10,0.96)",
+          backdropFilter: "blur(18px)",
+          padding: "12px 16px 16px",
+          display: "flex",
+          flexDirection: "column",
+          gap: 12,
+          zIndex: 190,
+        }}>
+          {navLinks.map(({ label, target, active, caret }) => (
+            <a
+              key={label}
+              href={`#${target}`}
+              onClick={() => setIsOpen(false)}
+              style={{
+                color: active ? "#F6C21F" : "#fff",
+                fontFamily:"'Jost', sans-serif",
+                fontSize:16,
+                fontWeight:500,
+                textDecoration:"none",
+                display:"flex",
+                alignItems:"center",
+                gap:6,
+                padding: "10px 12px",
+                borderRadius: 10,
+                background: "rgba(255,255,255,0.05)",
+              }}
+            >
+              {label}{caret && <span style={{fontSize:10,opacity:0.7}}>▾</span>}
+            </a>
+          ))}
+        </div>
+      )}
 
       {/* Divider */}
       <div style={{
