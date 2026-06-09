@@ -9,7 +9,7 @@ import RobbReport from "../assets/logo-robb.png";
 import IataLogo from "../assets/logo-iata.png";
 import CNBCLogo from "../assets/logo-cnbc.png";
 
-/* ── Google Font ── */
+//Google Font
 const FontStyle = () => (
   <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800;900&display=swap');
@@ -29,7 +29,7 @@ const FontStyle = () => (
   `}</style>
 );
 
-/* ── Logo data — replace src with your asset paths ── */
+
 const logos = [
   { name: "ABTA",        src: ABTA },
   { name: "Forbes",      src: ForbesLogo },
@@ -45,10 +45,10 @@ export default function TestimonialSection() {
       <FontStyle />
 
       <section id="testimonials" className="bg-[#0877BA] min-h-screen flex flex-col justify-between">
-        {/* ══════════ TOP: main testimonial content ══════════ */}
+        
         <div className="flex-1 grid grid-cols-1 gap-0 items-center px-6 py-10 lg:grid-cols-3 lg:px-20 lg:py-20">
 
-          {/* ── LEFT: heading + trustpilot ── */}
+          
           <div className="lg:pr-10">
             <h2 className="text-white font-black leading-[1.15] mb-10 text-[clamp(28px,3.5vw,44px)]">
               Trusted By Hundreds Of Happy Clients
@@ -68,7 +68,7 @@ export default function TestimonialSection() {
             </p>
           </div>
 
-          {/* ── CENTER: circular photo ── */}
+          
           <div className="flex justify-center items-center">
             <div className="w-[clamp(220px,22vw,300px)] aspect-square rounded-[50%_50%_0_0] overflow-hidden bg-white/10">
               <img
@@ -79,7 +79,7 @@ export default function TestimonialSection() {
             </div>
           </div>
 
-          {/* ── RIGHT: review text + name ── */}
+          
           <div className="lg:pl-10">
             <div className="flex gap-1.5 mb-5">
               {[1,2,3,4,5].map((i) => (
@@ -104,9 +104,9 @@ export default function TestimonialSection() {
             <p className="text-white/60 text-[13px]">Ceo, Company Name</p>
           </div>
         </div>
-        {/* end testimonial-grid */}
+        
 
-        {/* ══════════ BOTTOM: logo slider strip ══════════ */}
+       
         <div className="border-t border-white/15 py-10 overflow-hidden">
           <div className="ticker-track flex items-center gap-8">
             {[...logos, ...logos].map((logo, i) => (

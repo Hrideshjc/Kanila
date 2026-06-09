@@ -7,7 +7,7 @@ const items = [
   "NATURAL FREEDOM",
 ];
 
-// Star/asterisk SVG icon
+
 function StarIcon() {
   return (
     <svg
@@ -22,7 +22,7 @@ function StarIcon() {
   );
 }
 
-// Single row of items (duplicated for seamless loop)
+
 function TickerRow({ direction = "left", speed = 35 }) {
   const rowRef = useRef(null);
 
@@ -32,7 +32,7 @@ function TickerRow({ direction = "left", speed = 35 }) {
     const el = rowRef.current;
     if (!el) return;
 
-    // Get the width of ONE set of items
+    
     const inner = el.querySelector(".ticker-inner");
     let pos = direction === "left" ? 0 : -inner.scrollWidth / 2;
     let raf;

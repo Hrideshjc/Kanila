@@ -1,7 +1,7 @@
 ﻿import { useState, useEffect, useRef } from "react";
 import { FaArrowRight } from "react-icons/fa";
 
-// Hook for rolling counter animation
+
 function useCounter(target, duration = 2000, start = false) {
   const [count, setCount] = useState(0);
 

@@ -12,10 +12,10 @@ import tour4 from "../assets/tour4.jpg";
 import tour5 from "../assets/tour5.jpg";
 import tour6 from "../assets/tour6.jpg";
 
-/* ── Filter tabs ── */
+//tabs
 const tabs = ["Africa", "North America", "Latin America", "Europe", "Asia Pacific"];
 
-/* ── Tour data ── */
+//Tour data
 const tours = [
   {
     img: tour1,
@@ -85,44 +85,44 @@ const tours = [
   },
 ];
 
-/* ── Single tour card ── */
+//Single tour card
 function TourCard({ tour }) {
   return (
     <div className="relative rounded-2xl overflow-hidden group cursor-pointer" style={{ aspectRatio: "4/3.2" }}>
 
-      {/* Background image */}
+      
       <img
         src={tour.img}
         alt={tour.title}
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
 
-      {/* Gradient overlay — dark at bottom for text legibility */}
+      
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
 
-      {/* Featured badge */}
+      
       {tour.featured && (
         <div className="absolute top-4 left-4 bg-white/90 text-[#1a2233] text-[11px] font-jost font-semibold px-3 py-1 rounded-full tracking-wide z-10">
           Featured
         </div>
       )}
 
-      {/* Bottom content */}
+      
       <div className="absolute bottom-0 left-0 right-0 p-5 z-10">
 
-        {/* Rating */}
+        
         <div className="flex items-center gap-2 mb-2">
           <span className="text-white font-jost font-semibold text-[13px]">{tour.rating}</span>
           <FaStar size={13} color="#E07A1A" />
           <span className="text-white/70 font-jost text-[12px]">({tour.reviews} reviews)</span>
         </div>
 
-        {/* Title */}
+        
         <h3 className="font-playfair font-bold text-white text-[clamp(17px,1.6vw,21px)] leading-snug mb-3">
           {tour.title}
         </h3>
 
-        {/* Category + duration */}
+        
         <div className="flex items-center gap-3 text-white/80 font-jost text-[12px] mb-4">
           <span className="flex items-center gap-1.5">
             {tour.icon === "museum"
@@ -138,7 +138,7 @@ function TourCard({ tour }) {
           </span>
         </div>
 
-        {/* Price + button */}
+        
         <div className="flex items-center justify-between">
           <div className="text-white font-jost">
             <span className="text-[12px] font-normal opacity-80">From </span>
@@ -157,14 +157,14 @@ function TourCard({ tour }) {
   );
 }
 
-/* ── Main export ── */
+//Main export
 export default function ToursSection() {
   const [activeTab, setActiveTab] = useState("Africa");
 
   return (
     <section className="w-full bg-[#f7f4f0] py-16 px-4 sm:px-8 lg:px-16">
 
-      {/* ── Heading ── */}
+      
       <div className="text-center mb-10">
         <span className="font-dancing text-[22px] text-[#E07A1A] block mb-3">
           Example Trips
@@ -179,7 +179,7 @@ export default function ToursSection() {
         </div>
       </div>
 
-      {/* ── Filter tabs ── */}
+      
       <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
         {tabs.map((tab) => (
           <button
@@ -196,7 +196,7 @@ export default function ToursSection() {
         ))}
       </div>
 
-      {/* ── 3×2 cards grid ── */}
+      {/*3×2 cards grid*/}
       <div className="max-w-screen-xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {tours.map((tour, i) => (
           <TourCard key={i} tour={tour} />

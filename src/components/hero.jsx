@@ -2,15 +2,13 @@ import { useEffect, useState } from "react";
 import { FiPhone, FiChevronRight } from "react-icons/fi";
 import IMG_BG from "../assets/h1-bg01 (1).jpg";
 import IMG_LOGO from "../assets/creative.png";
+import IMG_BANNER1 from "../assets/banner1.jpg";
+import IMG_BANNER2 from "../assets/banner2.jpg";
+import IMG_HEART from "../assets/h1-heart.png";
+import IMG_PLANE from "../assets/planleft2.png";
+import IMG_AIRPLANE from "../assets/airplane.png";
 
-const IMG_BANNER1 = "src/assets/banner1.jpg"
-const IMG_BANNER2  = "src/assets/banner2.jpg"
-const IMG_HEART    = "src/assets/h1-heart.png"
-const IMG_PLANE    = "src/assets/planleft2.png"
-const IMG_AIRPLANE = "src/assets/airplane.png"
 
-
-/* ── Passive scroll hook ─────────────────────── */
 function useScrollY() {
   const [y, setY] = useState(0);
   useEffect(() => {
@@ -42,7 +40,7 @@ function useWindowWidth() {
   return width;
 }
 
-/* ── NavBar ──────────────────────────────────── */
+/*  NavBar  */
 function NavBar({ scrolled, width }) {
   const navLinks = [
     { label: "Home",        target: "home", active: true,  caret: true },
@@ -69,12 +67,12 @@ function NavBar({ scrolled, width }) {
         display: "flex", alignItems: "center",
         justifyContent: "space-between",
       }}>
-        {/* ── Logo */}
+        {/* Logo */}
         <div style={{ display:"flex", alignItems:"center", gap:16, cursor:"pointer" }}>
           <img src={IMG_LOGO} alt="Kanila logo" style={{ height:isPhone ? 80 : 152, width:"auto", display:"block" }} />
         </div>
 
-        {/* ── Links */}
+        {/* Links */}
         <div style={{ display:isPhone ? "none" : "flex", alignItems:"center", gap: isPhone ? 18 : 32 }}>
           {navLinks.map(({ label, target, active, caret }) => (
             <a key={label} href={`#${target}`} style={{
@@ -93,7 +91,7 @@ function NavBar({ scrolled, width }) {
           ))}
         </div>
 
-        {/* ── CTA */}
+        {/* CTA */}
         <button style={{
           display:"flex", alignItems:"center", gap:8,
           padding: isPhone ? "6px 14px" : "10px 24px", borderRadius:999,
@@ -126,7 +124,7 @@ function NavBar({ scrolled, width }) {
   );
 }
 
-/* ── Main export ─────────────────────────────── */
+/*  Main export  */
 export default function KanilaHero() {
   const scrollY = useScrollY();
   const width = useWindowWidth();
@@ -138,12 +136,12 @@ export default function KanilaHero() {
     setIsMounted(true);
   }, []);
 
-  /* p goes 0→1 over first 350px of scroll */
+  
   const p = Math.min(scrollY / 350, 1);
 
   /* LEFT cards */
-  const topX = -p * 58;   /* slides left  */
-  const botX =  p * 58;   /* slides right */
+  const topX = -p * 58;   
+  const botX =  p * 58;   
 
   /* paper plane zoom */
   const planeScale = 1 + p * 0.5;
@@ -156,20 +154,20 @@ export default function KanilaHero() {
     <div id="home" style={{ background:"#0a1410", minHeight:"100vh" }}>
       <NavBar scrolled={scrollY > 8} width={width} />
 
-      {/* ══ HERO ══════════════════════════════════════════════════ */}
+      {/* HERO */}
       <section style={{
         position:"relative",
         width:"100%",
         minHeight:"100vh",
         overflow:"hidden",
-        /* Background image in place of the gradient */
+        
         backgroundImage: `url("${IMG_BG}")`,
         backgroundPosition: "center center",
         backgroundSize: "cover",
         backgroundRepeat: "no-repeat",
       }}>
 
-        {/* Dark palm-leaf vignette top-left */}
+        
         <div style={{
           position:"absolute", inset:0, pointerEvents:"none",
           background:`
@@ -178,7 +176,7 @@ export default function KanilaHero() {
           `,
         }}/>
 
-        {/* ══ 3-COLUMN GRID ═══════════════════════════════════════ */}
+        {/*  3-COLUMN GRID  */}
         <div className={`hero-grid ${isMounted ? "hero-grid-mounted" : ""}`} style={{
           position:"relative", zIndex:10,
           maxWidth:1440, margin:"0 auto",
@@ -195,10 +193,10 @@ export default function KanilaHero() {
           gap: isPhone ? 20 : 0,
         }}>
 
-          {/* ── LEFT ──────────────────────────────────────────────── */}
+          {/*  LEFT  */}
           <div className="hero-col hero-col-left" style={{ position:"relative", height: isPhone ? 340 : 500 }}>
 
-            {/* Paper plane — mix-blend-mode:screen removes black bg */}
+            
             <div style={{
               position:"absolute",
               top: isPhone ? 8 : 20, left:0,
@@ -212,12 +210,12 @@ export default function KanilaHero() {
               <img src={IMG_PLANE} alt=""
                 style={{
                   width:"100%",
-                  mixBlendMode:"screen",   /* ← black bg disappears */
+                  mixBlendMode:"screen",   
                   display:"block",
                 }}/>
             </div>
 
-            {/* TOP card — slides LEFT */}
+            {/* TOP card slides LEFT */}
             <div style={{
               position:"absolute",
               top: isPhone ? 20 : 42, left: isPhone ? 40 : 110,
@@ -235,7 +233,7 @@ export default function KanilaHero() {
                 style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"top center"}}/>
             </div>
 
-            {/* BOTTOM card — slides RIGHT */}
+            {/* BOTTOM card slides RIGHT */}
             <div style={{
               position:"absolute",
               bottom: isPhone ? 28 : 52, left: isPhone ? 0 : 10,
@@ -254,7 +252,7 @@ export default function KanilaHero() {
             </div>
           </div>
 
-          {/* ── MIDDLE — static text ──────────────────────────────── */}
+          {/*  MIDDLE text  */}
           <div className="hero-col hero-col-center" style={{
             display:"flex", flexDirection:"column",
             gap: isPhone ? 8 : 14,
@@ -320,10 +318,10 @@ export default function KanilaHero() {
             </button>
           </div>
 
-          {/* ── RIGHT ─────────────────────────────────────────────── */}
+          {/*  RIGHT  */}
           <div className="hero-col hero-col-right" style={{ position:"relative", height: isPhone ? 400 : 760 }}>
 
-            {/* Small flying plane above porthole */}
+            
             <div style={{
               position:"absolute",
               top: isPhone ? 42 : 70, left: isPhone ? 0 : 20,
@@ -345,12 +343,12 @@ export default function KanilaHero() {
               />
             </div>
 
-            {/* PORTHOLE + airplane — behind hearts (zIndex:2) — static, no scroll anim */}
+            
             <div style={{
               position:"absolute",
               top:"50%", left:"50%",
               transform:"translate(-50%,-50%)",
-              zIndex:2,               /* behind hearts */
+              zIndex:2,               
               width: isPhone ? 260 : isTablet ? 520 : 620,
               height: isPhone ? 330 : isTablet ? 560 : 720,
             }}>
@@ -360,14 +358,14 @@ export default function KanilaHero() {
                 style={{
                   width:"100%", height:"100%",
                   objectFit:"contain",
-                  mixBlendMode:"screen",   /* black bg disappears cleanly */
+                  mixBlendMode:"screen",   
                   display:"block",
                   filter:"brightness(1.05) contrast(1.02)",
                 }}
               />
             </div>
 
-            {/* HEARTS — on top of airplane (zIndex:3), centered on porthole, zooms on scroll */}
+            
             <div style={{
               position:"absolute",
               top:"50%", left:"50%",
@@ -385,15 +383,15 @@ export default function KanilaHero() {
                 style={{
                   width:"100%", height:"100%",
                   objectFit:"contain",
-                  mixBlendMode:"screen",   /* black bg disappears */
+                  mixBlendMode:"screen",   
                   display:"block",
                   filter:"brightness(1.15) saturate(1.2)",
                 }}
               />
             </div>
 
-          </div>{/* end right */}
-        </div>{/* end grid */}
+          </div>
+        </div>
       </section>
     </div>
   );

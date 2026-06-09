@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { FiMap, FiSend } from "react-icons/fi";
 import { MdFlight } from "react-icons/md";
 
-// 👇 REPLACE these with your actual image paths from assets
 
-import compassImg from "../assets/compass.png"; // compass image
-import airplaneImg from "../assets/planeroute.png"; // airplane image
 
-// ---- scroll progress hook (0 to 1 as section scrolls into view) ----
+import compassImg from "../assets/compass.png";
+import airplaneImg from "../assets/planeroute.png";
+
+
 function useInViewProgress(ref) {
   const [progress, setProgress] = useState(0);
   useEffect(() => {
@@ -27,7 +27,7 @@ function useInViewProgress(ref) {
   return progress;
 }
 
-// ---- steps data ----
+// steps data
 const steps = [
   {
     icon: <FiMap size={22} />,
@@ -51,12 +51,12 @@ export default function TravelSection() {
   const progress = useInViewProgress(sectionRef);
 
   // Animation values driven by scroll
-  const compassY = -progress * 420;   // compass moves UP (px)
-  const planeX   = progress * 220;   // airplane moves RIGHT (px)
+  const compassY = -progress * 420;   // compass moves UP 
+  const planeX   = progress * 220;   // airplane moves RIGHT 
 
   return (
     <>
-      {/* Jost font */}
+      
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap');
         * { font-family: 'Jost', sans-serif; }
@@ -70,7 +70,7 @@ export default function TravelSection() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20 md:py-28 flex flex-col md:flex-row items-center gap-8 sm:gap-12 md:gap-0">
 
-          {/* ======= LEFT: animated decorative images ======= */}
+          {/* LEFT animated decorative images */}
           <div
             className="relative w-full md:w-1/2 flex items-center justify-center"
             style={{ minHeight: "300px" }}
@@ -78,7 +78,7 @@ export default function TravelSection() {
 
             
 
-            {/* Orange discount badge — static */}
+            {/* Orange discount badge static */}
             <div
               className="absolute rounded-full flex flex-col items-center justify-center text-white font-bold shadow-lg"
               style={{
@@ -95,7 +95,7 @@ export default function TravelSection() {
               <span className="text-xs font-semibold tracking-widest uppercase">OFF</span>
             </div>
 
-            {/* 🧭 COMPASS — center right, scrolls UP */}
+            {/* COMPASS center right, scrolls UP */}
             <div
               className="absolute"
               style={{
@@ -112,7 +112,7 @@ export default function TravelSection() {
 
             
 
-            {/* ✈️ AIRPLANE — moves RIGHT on scroll */}
+            {/* AIRPLANE moves RIGHT on scroll */}
             <div
               className="absolute"
               style={{
@@ -128,7 +128,7 @@ export default function TravelSection() {
 
           </div>
 
-          {/* ======= RIGHT: text content (static) ======= */}
+          {/* RIGHT text content */}
           <div className="w-full md:w-1/2 md:pl-10">
 
             <p className="text-base sm:text-lg md:text-xl font-semibold mb-2 sm:mb-3" style={{ color: "#F97316" }}>
